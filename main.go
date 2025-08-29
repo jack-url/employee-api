@@ -36,7 +36,7 @@ func main() {
 	r.Walk(func(route *mux.Route, router *mux.Router, ancestors []*mux.Route) error {
 		tmpl, _ := route.GetPathTemplate()
 		methods, _ := route.GetMethods()
-		log.Printf("👉 Route: %s | Methods: %v", tmpl, methods)
+		log.Printf("Route: %s | Methods: %v", tmpl, methods)
 		return nil
 	})
 
