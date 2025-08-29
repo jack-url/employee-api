@@ -6,10 +6,12 @@ import (
 )
 
 func RegisterRoutes(r *mux.Router) {
+	// /employees route handles GET and POST
+	r.HandleFunc("/employees", handlers.GetEmployees).Methods("GET")
 	r.HandleFunc("/employees", handlers.CreateEmployee).Methods("POST")
-	// You can add more routes here, for example:
-	// r.HandleFunc("/employees", handlers.GetEmployees).Methods("GET")
-	// r.HandleFunc("/employees/{id}", handlers.GetEmployeeByID).Methods("GET")
-	// r.HandleFunc("/employees/{id}", handlers.UpdateEmployee).Methods("PUT")
-	// r.HandleFunc("/employees/{id}", handlers.DeleteEmployee).Methods("DELETE")
+
+	// /employees/{id} route handles GET, PUT, DELETE
+	r.HandleFunc("/employees/{id}", handlers.GetEmployeeByID).Methods("GET")
+	r.HandleFunc("/employees/{id}", handlers.UpdateEmployee).Methods("PUT")
+	r.HandleFunc("/employees/{id}", handlers.DeleteEmployee).Methods("DELETE")
 }
